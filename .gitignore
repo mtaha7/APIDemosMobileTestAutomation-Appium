@@ -35,7 +35,5 @@ packages/
 *.class
 /target/
 /test-output/
-/src/downloadedFiles/*
 /target/
-/src/uploadedFiles/*
 /.idea/
