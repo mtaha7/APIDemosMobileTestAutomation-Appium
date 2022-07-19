@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Chrome UI suite" verbose="5" preserve-order="true">
+    <!--<test name="Chrome Corporates test with Super Admin User">
+        <parameter name="browserType" value="Chrome"/>
+        <parameter name="userType" value="super_admin"/>
+        <parameter name="buildNumber" value="1.0.0.1"/>
+        <parameter name="applicationName" value="orange"/>
+        <classes>
+            <class name="com.fawry.corp.Automation.tests.CorporateCreationTests">
+                <methods>
+                    <include name="addNewCorporate"></include>
+                    <include name="addCorporateByBatch"></include>
+                    <include name="checkCorporatePageLayout"></include>
+                    <include name="validateOtherUsersPrivileges"></include>
+                    <include name="searchCorporate"></include>
+                </methods>
+            </class>
+        </classes>
+    </test>-->
+    <!--<test name="Chrome Branches test with Super Admin User">
+        <parameter name="browserType" value="Chrome"/>
+        <parameter name="userType" value="super_admin"/>
+        <parameter name="buildNumber" value="1.0.0.1"/>
+        <parameter name="applicationName" value="orange"/>
+    <classes>
+            <class name="com.fawry.corp.Automation.tests.BranchTests">
+                <methods>
+                    <include name="validateUsersPrivileges"></include>
+                    <include name="checkBranchPageLayout"></include>
+                    <include name="searchBranch"></include>
+                    <include name="updateBranch"></include>
+                    <include name="addNewBranch"></include>
+                </methods>
+            </class>
+    </classes>
+</test>-->
+    <!--<test name="Chrome Admin Users test with Super Admin User">
+        <parameter name="browserType" value="Chrome"/>
+        <parameter name="userType" value="super_admin"/>
+        <parameter name="buildNumber" value="1.0.0.1"/>
+        <parameter name="applicationName" value="orange"/>
+        <classes>
+            <class name="com.fawry.corp.Automation.tests.AdminTests">
+                <methods>
+                    <include name="validateUsersPrivileges"></include>
+                    <include name="updateAdmin"></include>
+                    <include name="checkAdminPageLayout"></include>
+                    <include name="searchAdmin"></include>
+                    <include name="addInvalidAdminDetailsByBatch"></include>
+                    <include name="addAdminDetailsFromHomeScreenByBatch"></include>
+                </methods>
+            </class>
+        </classes>
+        </test>-->
+    <!--<test name="Chrome Load Accounts test with Super Admin User">
+        <parameter name="browserType" value="Chrome"/>
+        <parameter name="userType" value="super_admin"/>
+        <parameter name="buildNumber" value="1.0.0.1"/>
+        <parameter name="applicationName" value="mfi"/>
+        <classes>
+            <class name="com.fawry.corp.Automation.tests.CorporateAccountTests">
+                <methods>
+                    <include name="checkNewLoadRequestPageLayout"></include>
+                    <include name="addNewLoadRequest"></include>
+                    <include name="updateLoadRequest"></include>
+                    <include name="updateInvalidLoadRequest"></include>
+                    <include name="rejectOrReturnLoadRequestForUpdate"></include>
+                    <include name="reSubmitLoadRequestForReview"></include>
+                    <include name="searchRequest"></include>
+                </methods>
+            </class>
+        </classes>
+    </test>-->
+    <!--<test name="Chrome Link Card test with Super Admin User">
+        <parameter name="browserType" value="Chrome"/>
+        <parameter name="userType" value="super_admin"/>
+        <parameter name="buildNumber" value="1.0.0.1"/>
+        <parameter name="applicationName" value="mfi"/>
+        <classes>
+            <class name="com.fawry.corp.Automation.tests.LinkCardTests">
+                <methods>
+                    <include name="searchRequest"></include>
+                    <include name="validatePageLayout"></include>
+                    <include name="createFPCARDLinkCardRequestByBatch"></include>
+                    <include name="createBPREPLinkCardRequestByBatch"></include>
+                    <include name="createInvalidLinkCardRequestsByBatch"></include>
+                </methods>
+            </class>
+        </classes>
+    </test>-->
+    <!--<test name="Chrome Loan Disbursement test with Super Admin User">
+        <parameter name="browserType" value="Chrome"/>
+        <parameter name="userType" value="super_admin"/>
+        <parameter name="buildNumber" value="1.0.0.1"/>
+        <parameter name="applicationName" value="mfi"/>
+        <classes>
+            <class name="com.fawry.corp.Automation.tests.LoanDisbursementTests">
+                <methods>
+                    <include name="searchRequest"></include>
+                    <include name="createLoanDisbursementRequestByBatch"></include>
+                </methods>
+            </class>
+        </classes>
+    </test>-->
+    <test name="Chrome Employees test with Super Admin User">
+        <parameter name="browserType" value="Chrome"/>
+        <parameter name="userType" value="super_admin"/>
+        <parameter name="buildNumber" value="1.0.0.1"/>
+        <parameter name="applicationName" value="mfi"/>
+        <classes>
+            <class name="com.fawry.corp.Automation.tests.EmployeeTests">
+                <methods>
+                    <include name="addEmployee"></include>
+                    <include name="createEmployeeRequestByBatch"></include>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>
