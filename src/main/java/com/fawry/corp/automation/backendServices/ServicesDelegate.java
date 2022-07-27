@@ -67,6 +67,23 @@ public class ServicesDelegate {
         return adminInDBDM;
     }
 
+    public String setOnTheFlySettings(CorporateDM corporateDM) {
+        try {
+            CorporatesService service = new CorporatesService();
+            service.setOnTheFlySettings(corporateDM);
+        } catch (Exception e) {
+            Log.error("ERROR occurred in " + new Object() {
+            }
+                    .getClass().getName() + "." + new Object() {
+            }
+                    .getClass()
+                    .getEnclosingMethod()
+                    .getName(), e);
+            return GeneralConstants.FAILED;
+        }
+        return GeneralConstants.SUCCESS;
+    }
+
     public String cleanUpEmployeeCardData(LinkCardDM linkCardDM) {
         try {
             LinkCardBatchesService service = new LinkCardBatchesService();

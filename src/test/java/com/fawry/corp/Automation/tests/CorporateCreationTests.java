@@ -88,20 +88,34 @@ public class CorporateCreationTests extends BaseTest {
         Log.test = test;
         Log.startTestCase(corporateDM.getTestCaseTitle());
 
-        String actual = superHomePage.navigateToAddCorporateByBatchPage();
+        ServicesDelegate servicesDelegate = new ServicesDelegate();
+        String actual = servicesDelegate.setOnTheFlySettings(corporateDM);
+        Assert.assertEquals(actual, GeneralConstants.SUCCESS, GeneralConstants.POM_EXCEPTION_ERR_MSG);
+
+        actual = superHomePage.navigateToAddCorporateByBatchPage();
         Assert.assertEquals(actual, GeneralConstants.SUCCESS, GeneralConstants.POM_EXCEPTION_ERR_MSG);
         BatchesPage corpBatchesPage = new BatchesPage(driver, ngDriver);
 
         corpBatchesPage.DeleteTemplateFiles(corporateDM.getFileName());
         corpBatchesPage.copyFile(corporateDM.getTemplateName());
         corpBatchesPage.enrichTemplateData(corporateDM);
-        String[][] arr = {{corporateDM.getCorpName(), corporateDM.getCorpLocalizedName(),
+
+        String[][] arr = new String[0][];
+        if (corporateDM.getFlag().equalsIgnoreCase("1"))
+        arr = new String[][]{{corporateDM.getCorpName(), corporateDM.getCorpLocalizedName(),
                 corporateDM.getCorpCode(), corporateDM.getCorpAddress(),
                 corporateDM.getCorpDescription(), corporateDM.getCorpOfficialIdType(),
                 corporateDM.getCorpOfficialIdValue(), corporateDM.getPoolAccNum(),
                 corporateDM.getPoolCategory(), corporateDM.getBankAccount(),
                 corporateDM.getAllowedPayouts(), corporateDM.getVoucherPoolAccNum()
                 , corporateDM.getVoucherNum(), corporateDM.getCorpHostId()}};
+        else if (corporateDM.getFlag().equalsIgnoreCase("0"))
+            arr = new String[][]{{corporateDM.getCorpName(), corporateDM.getCorpLocalizedName(),
+                    corporateDM.getCorpCode(), corporateDM.getCorpAddress(),
+                    corporateDM.getCorpDescription(), corporateDM.getCorpOfficialIdType(),
+                    corporateDM.getCorpOfficialIdValue(), corporateDM.getPoolAccNum(),
+                    corporateDM.getPoolCategory(), corporateDM.getBankAccount(),
+                    corporateDM.getAllowedPayouts(), corporateDM.getCorpHostId()}};
 
         FilesHandler.updateExistingExcelFile(uploadPath, corporateDM.getTemplateName(), arr);
         corpBatchesPage.uploadBatchTemplate(corporateDM.getTemplateName());
@@ -111,8 +125,8 @@ public class CorporateCreationTests extends BaseTest {
         ArrayList<String> getErrorMessageColumnData = corpBatchesPage.getCSVColumnData(filename, 16);
         String status = getStatusColumnData.get(1);
         String message = getErrorMessageColumnData.get(1);
-        String expectedMsg = corporateDM.getExpectedMessage();
-        String expectedFlag = corporateDM.getFlag();
+        String expectedMsg = corporateDM.getExpectedMessage().split(",")[0];
+        String expectedFlag = corporateDM.getExpectedMessage().split(",")[1];
         Assert.assertEquals(status, expectedMsg,
                 corporateDM.getTestCaseTitle() + " " + GeneralConstants.FAILED);
         Assert.assertEquals(message, expectedFlag,
