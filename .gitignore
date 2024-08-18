@@ -1,6 +1,5 @@
 /target/
 /test-output/
-/target/classes/com/fawry/corp/automation/
 #Ignore thumbnails created by Windows
 Thumbs.db
 #Ignore files built by Visual Studio
