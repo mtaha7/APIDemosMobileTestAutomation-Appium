@@ -25,6 +25,8 @@ public class LoginTests extends BaseTest {
         Log.test = test;
         Log.startTestCase(loginDM.getTestCaseTitle());
 
+        driver.get(serverUrl);
+
         LoginPage loginPage = new LoginPage(driver, ngDriver);
         String actual;
         if (!loginDM.getErrorMessage().isEmpty())
@@ -67,12 +69,5 @@ public class LoginTests extends BaseTest {
                     .equalsIgnoreCase(GeneralConstants.TEST_CASE_METHOD_CHECK))
                 checkTestData.add(loginDM);
         }
-    }
-
-    @Override
-    @Parameters({"userType", "applicationName"})
-    @BeforeClass
-    public void loginToApplication(String userType, String applicationName, MainDataModel mainDataModel) {
-        Log.info("***** Skipping default Login in BaseTest *****");
     }
 }

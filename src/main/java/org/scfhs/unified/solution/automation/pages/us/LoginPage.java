@@ -1,5 +1,6 @@
 package org.scfhs.unified.solution.automation.pages.us;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.scfhs.unified.solution.automation.constants.GeneralConstants;
 import org.scfhs.unified.solution.automation.dataModels.LoginDM;
@@ -37,9 +38,15 @@ public class LoginPage extends MainPage {
     WebElement matchingBtn;
     @FindBy(xpath = "//input[contains(@id,'otp')]")
     WebElement otpFld;
+    @FindBy(xpath = "//label[contains(text(),'Errors')]/following-sibling::ul/li")
+    WebElement emptyUSerNameOrPasswordMsg;
+    @FindBy(xpath = "//a[@routerlink='dashboard']/span")
+    WebElement homeMenuItem;
 
     String saudiUserMail = generalConfigsProps.getProperty(GeneralConstants.US_SAUDI_USER);
     String otp = generalConfigsProps.getProperty(GeneralConstants.ONE_TIME_PASSWORD);
+
+    String alternateMummarisbtn = "Mumaris+";
 
 
     public LoginPage(WebDriver driver, NgWebDriver ngWebDriver) {
@@ -56,20 +63,23 @@ public class LoginPage extends MainPage {
             if (userMail.equalsIgnoreCase(saudiUserMail)) {
                 Log.info("***** Clicking on Login With Password Button *****");
                 loginWithPasswordBtn.click();
-            }
-            else if (userMail.contains(GeneralConstants.EMAIL_DOMAIN)) {
+            } else if (userMail.contains(GeneralConstants.EMAIL_DOMAIN)) {
                 try {
                     setImplicitWait(GeneralConstants.MIN_TIMEOUT);
                     Log.info("***** Clicking on Mummaris+ Button *****");
-                    mummarisBtn.click();
+                    try {
+                        driver.findElement(By.linkText(alternateMummarisbtn)).isDisplayed();
+                        mummarisBtn.click();
+                    } catch (Exception exception) {
+                        Log.info("***** Mummaris+ Button is not Displayed *****");
+                    }
                     Log.info("***** Setting User Email to : " + userMail + " *****");
                     userNameFld.sendKeys(userMail);
                     Log.info("***** Clicking on Next Button *****");
                     nextBtn.click();
                 } catch (Exception e) {
                     Log.info("***** Mummaris+ Button is not visible *****");
-                }
-                finally {
+                } finally {
                     setImplicitWait(GeneralConstants.GLOBAL_TIMEOUT);
                 }
 
@@ -82,41 +92,21 @@ public class LoginPage extends MainPage {
             otpFld.sendKeys(otp);
             Log.info("***** Clicking on Send Button *****");
             sendBtn.click();
+            waitUntilElementVisible(homeMenuItem);
         } catch (Exception e) {
             Log.fatal("BLOCKING ISSUE - CAN NOT LOGIN TO APPLICATION");
             Log.error("Error occurred While logging in " + new Object() {
-            }
-                    .getClass().getName() + "." + new Object() {
-            }
-                    .getClass()
-                    .getEnclosingMethod()
-                    .getName(), e);
+            }.getClass().getName() + "." + new Object() {
+            }.getClass().getEnclosingMethod().getName(), e);
             // User could not log in to application. This is a blocking issue
             return GeneralConstants.FAILED;
         }
         // else it the case that user logged in successfully then return success
         return GeneralConstants.SUCCESS;
     }
+
     public String validateLoginScenarios(LoginDM loginDM) {
         try {
-            if (loginDM.getPassword().isEmpty()) {
-                Log.info("***** Clicking on Next Button *****");
-                nextBtn.click();
-                waitUntilElementVisible(emptyUserNameErrorMsg);
-                if (!verifyTextContains(emptyUserNameErrorMsg, loginDM.getErrorMessage().split(GeneralConstants.STRING_DELIMITER)[0]))
-                    return GeneralConstants.FAILED;
-                Log.info("***** Setting User Email to : " + loginDM.getUserEmail() + " *****");
-                userNameFld.sendKeys(loginDM.getUserEmail());
-                nextBtn.click();
-                Log.info("***** Clicking on Login Button *****");
-                loginBtn.click();
-                if (!verifyTextContains(emptyPasswordErrorMsg, loginDM.getErrorMessage().split(GeneralConstants.STRING_DELIMITER)[1]))
-                    return GeneralConstants.FAILED;
-                scrollToElement(cancelBtn);
-                Log.info("***** Clicking on Cancel Button *****");
-                jsClick(cancelBtn);
-                return GeneralConstants.SUCCESS;
-            }
             Log.info("***** Setting User Email to : " + loginDM.getUserEmail() + " *****");
             userNameFld.sendKeys(loginDM.getUserEmail());
             Log.info("***** Clicking on Next Button *****");
@@ -125,21 +115,19 @@ public class LoginPage extends MainPage {
             passwordFld.sendKeys(loginDM.getPassword());
             Log.info("***** Clicking on Login Button *****");
             loginBtn.click();
-            String msg = getAllErrorMessages();
+            waitUntilElementVisible(emptyUSerNameOrPasswordMsg);
+            if (!verifyTextContains(emptyUSerNameOrPasswordMsg, loginDM.getErrorMessage()))
+                return GeneralConstants.FAILED;
             scrollToElement(cancelBtn);
             Log.info("***** Clicking on Cancel Button *****");
             jsClick(cancelBtn);
-            return msg;
         } catch (Exception e) {
             Log.error("Error occurred in " + new Object() {
-            }
-                    .getClass().getName() + "." + new Object() {
-            }
-                    .getClass()
-                    .getEnclosingMethod()
-                    .getName(), e);
+            }.getClass().getName() + "." + new Object() {
+            }.getClass().getEnclosingMethod().getName(), e);
             return GeneralConstants.FAILED;
         }
+        return GeneralConstants.SUCCESS;
     }
 
     public String navigateToSignUpPage() {
@@ -149,12 +137,8 @@ public class LoginPage extends MainPage {
             signUpBtn.click();
         } catch (Exception e) {
             Log.error("Error occurred in " + new Object() {
-            }
-                    .getClass().getName() + "." + new Object() {
-            }
-                    .getClass()
-                    .getEnclosingMethod()
-                    .getName(), e);
+            }.getClass().getName() + "." + new Object() {
+            }.getClass().getEnclosingMethod().getName(), e);
             return GeneralConstants.FAILED;
         }
         // else it the case that user logged in successfully then return success

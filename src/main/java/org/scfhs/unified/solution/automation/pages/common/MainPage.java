@@ -104,6 +104,8 @@ public class MainPage {
     @FindBy(id = "reloadButton")
     public WebElement reloadBtn;
 
+    String alternateCloseIcon = "//button[contains(@class,'close')]";
+
     public MainPage(WebDriver driver, NgWebDriver ngDriver) {
         this.driver = driver;
         this.ngDriver = ngDriver;
@@ -498,10 +500,10 @@ public class MainPage {
     }
 
     public void clickOnCloseIcon() {
-        setImplicitWait(GeneralConstants.MIN_TIMEOUT);
+        setImplicitWait(GeneralConstants.MED_TIMEOUT);
         try {
             Log.info("***** Clicking On Close Icon *****");
-            jsClick(closeIcon);
+            jsClick(driver.findElement(By.xpath(alternateCloseIcon)));
         } catch (Exception e) {
             Log.info("***** Close Icon is not Present *****");
         }

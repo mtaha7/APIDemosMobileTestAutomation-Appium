@@ -14,13 +14,13 @@ public class GeneralConstants {
 	public static final String CRM_URL = "crmUrl";
 	public static final String API_URL = "apiUrl";
 	public static final String API_BODY = "apiBody";
-	public static final String ORANGE_APP = "orange";
-	public static final String MFI_APP = "mfi";
+
 	public static final String SUCCESS = "Success";
 	public static final String CLEAN = "Clean";
 	public static final String SUCCESS_AR = "نجاح";
 	public static final String SUCCESS_ADD_AR = "تم الإضافة بنجاح";
 	public static final String SUCCESS_UPDATE_AR = "تم التعديل بنجاح";
+
 	public static final String FAILED = "Failed";
 	public static final String TRUE = "true";
 	public static final String FALSE = "false";
@@ -71,22 +71,14 @@ public class GeneralConstants {
 	public static final String URL_DOMAIN_DELIMITER = "@";
 	public static final String RANDOM = "Random";
 	public static final String MOBILE_KEY = "010";
-	public static final String LANDLINE_KEY = "050";
 	public static final String EMAIL_PREFIX = "Automation_Testing_";
 	public static final String EMAIL_DOMAIN = "@scfhs.org.sa";
-	public static final String NAT_ID_KEY = "292";
-	public static final String NEXT = "Next";
-	public static final String PREVIOUS = "Previous";
-	public static final String SKIP = "Skip";
-	public static final String SAVE = "Save";
 	public static final int GLOBAL_TIMEOUT = 60;
 	public static final int MIN_TIMEOUT = 2;
 	public static final int MED_TIMEOUT= 4;
 	public static final int LOADING_TIMEOUT= 7;
 	public static final String POM_EXCEPTION_ERR_MSG = "Test Failed due to an exception occurred in POM's method";
 	public static final String UI_EXCEPTION_ERR_MSG = "Test Failed due to Actual not equal to expected with expected and actual equal to: ";
-	public static final String DB_QUERY_EXECUTION_EXCEPTION_ERR_MSG = "Test Failed due to DB query execution failed ";
-	public static final String MISMATCH_ERR_MSG = " Column data is NOT equal to Expected";
 
 // **********************************************************************************************************
 
