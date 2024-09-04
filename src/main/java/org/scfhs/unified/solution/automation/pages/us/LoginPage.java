@@ -18,7 +18,7 @@ public class LoginPage extends MainPage {
     WebElement userNameFld;
     @FindBy(id = "Password")
     WebElement passwordFld;
-    @FindBy(xpath = "(//button[contains(text(),'Login')])[2]")
+    @FindBy(xpath = "//button[contains(text(),'Login') and @type = 'submit']")
     WebElement loginBtn;
     @FindBy(xpath = "//button[contains(text(),'Login with Nafath')]")
     WebElement loginWithNafathBtn;
@@ -47,6 +47,7 @@ public class LoginPage extends MainPage {
     String otp = generalConfigsProps.getProperty(GeneralConstants.ONE_TIME_PASSWORD);
 
     String alternateMummarisbtn = "Mumaris+";
+    String alternateNextBtn = "//button[contains(text(),'Next')]";
 
 
     public LoginPage(WebDriver driver, NgWebDriver ngWebDriver) {
@@ -76,9 +77,9 @@ public class LoginPage extends MainPage {
                     Log.info("***** Setting User Email to : " + userMail + " *****");
                     userNameFld.sendKeys(userMail);
                     Log.info("***** Clicking on Next Button *****");
-                    nextBtn.click();
+                    driver.findElement(By.xpath(alternateNextBtn)).click();
                 } catch (Exception e) {
-                    Log.info("***** Mummaris+ Button is not visible *****");
+                    Log.info("***** Next is not visible *****");
                 } finally {
                     setImplicitWait(GeneralConstants.GLOBAL_TIMEOUT);
                 }
@@ -139,6 +140,26 @@ public class LoginPage extends MainPage {
             Log.error("Error occurred in " + new Object() {
             }.getClass().getName() + "." + new Object() {
             }.getClass().getEnclosingMethod().getName(), e);
+            return GeneralConstants.FAILED;
+        }
+        // else it the case that user logged in successfully then return success
+        return GeneralConstants.SUCCESS;
+    }
+
+    public String loginToTrainingSystem(String userMail, String userPassword) {
+        try {
+            Log.info("***** Setting User Email to : " + userMail + " *****");
+            userNameFld.sendKeys(userMail);
+            Log.info("***** Setting Password to : " + userPassword + " *****");
+            passwordFld.sendKeys(userPassword);
+            Log.info("***** Clicking on Login Button *****");
+            loginBtn.click();
+        } catch (Exception e) {
+            Log.fatal("BLOCKING ISSUE - CAN NOT LOGIN TO APPLICATION");
+            Log.error("Error occurred While logging in " + new Object() {
+            }.getClass().getName() + "." + new Object() {
+            }.getClass().getEnclosingMethod().getName(), e);
+            // User could not log in to application. This is a blocking issue
             return GeneralConstants.FAILED;
         }
         // else it the case that user logged in successfully then return success

@@ -144,7 +144,7 @@ public class SignUpPage extends MainPage {
             Log.info("***** Setting Password To : " + loginDM.getPassword() + " *****");
             passwordFLd.sendKeys(loginDM.getPassword());
             Log.info("***** Clicking on Submit Button *****");
-            jsClick(nextBtn);
+            jsClick(submitBtn);
             waitUntilElementVisible(backToLoginBtn);
             Log.info("***** Clicking on Back To Login Button *****");
             jsClick(backToLoginBtn);

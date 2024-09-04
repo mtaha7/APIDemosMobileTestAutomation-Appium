@@ -61,9 +61,9 @@ public class MainPage {
 
     @FindBy(xpath = "//mat-icon[contains(text(),'arrow_back')]/ancestor::button | //button[contains(text(),'Back')]")
     public WebElement backBtn;
-    @FindBy(xpath = "//button[@type='submit' or contains(text(),'Next')]")
+    @FindBy(xpath = "//button[contains(text(),'Next')]")
     public WebElement nextBtn;
-    @FindBy(xpath = "//button[@type='submit']")
+    @FindBy(xpath = "//button[contains(text(),'Submit')]")
     public WebElement submitBtn;
     @FindBy(xpath = "//button[text()='Send']")
     public WebElement sendBtn;
@@ -71,10 +71,14 @@ public class MainPage {
     public WebElement closeIcon;
     @FindBy(xpath = "//button[contains(text(),'Close')]")
     public WebElement closeBtn;
+    @FindBy(xpath = "//button[contains(text(),'Save')]")
+    public WebElement saveBtn;
     @FindBy(xpath = "//button[contains(text(),'Edit')]")
     public WebElement editBtn;
     @FindBy(xpath = "//button[contains(text(),'Update')]")
     public WebElement updateBtn;
+    @FindBy(xpath = "//button[contains(text(),'Confirm')]")
+    public WebElement confirmBtn;
     @FindBy(xpath = "//a[contains(text(),'Apply')] | //button[contains(text(),'Apply')]")
     public WebElement applyBtn;
     @FindBy(xpath = "//button[contains(text(),' ReSubmit ')]")
@@ -85,7 +89,11 @@ public class MainPage {
     public WebElement addBtn;
     @FindBy(xpath = "//button[contains(text(),'Skip')]")
     public WebElement skipBtn;
-    @FindBy(xpath = "//p-dropdownitem/li/span")
+    @FindBy(xpath = "//button[contains(text(),'Save And Finsih')]")
+    public WebElement saveAndFinishBtn;
+    @FindBy(xpath = "//button[contains(text(),'Preview')]")
+    public WebElement previewBtn;
+    @FindBy(xpath = "//p-dropdownitem/li/span | //ul[contains(@class,'show')]/li/a[@class='dropdown-item'] | //p-multiselectitem/li/span")
     public List<WebElement> dropDownMenuOptionsLst;
     @FindBy(xpath = "//div[not (contains(@class,'text-muted')) and @ngbdatepickerdayview]")
     public WebElement firstDayFld;
@@ -104,7 +112,8 @@ public class MainPage {
     @FindBy(id = "reloadButton")
     public WebElement reloadBtn;
 
-    String alternateCloseIcon = "//button[contains(@class,'close')]";
+    protected String alternateCloseIcon = "//button[contains(@class,'close')]";
+    protected String alternateSaveAndFinishBtn = "//button[contains(text(),'Save And Finsih')]";
 
     public MainPage(WebDriver driver, NgWebDriver ngDriver) {
         this.driver = driver;
@@ -387,6 +396,9 @@ public class MainPage {
 
     public void waitUntilElementVisible(WebElement webElement) {
         wait.until(ExpectedConditions.visibilityOf(webElement));
+    }
+    public void waitUntilElementPresent(By by) {
+        wait.until(ExpectedConditions.presenceOfElementLocated(by));
     }
 
     public void waitUntilAllElementVisible(List<WebElement> webElements) {

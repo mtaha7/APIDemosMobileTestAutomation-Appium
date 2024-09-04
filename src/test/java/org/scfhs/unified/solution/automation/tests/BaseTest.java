@@ -55,6 +55,7 @@ public class BaseTest {
     Properties generalConfigsProps = propHandler.loadPropertiesFile(GeneralConstants.GENERAL_CONFIG_FILE_NAME);
     public String serverUrl = generalConfigsProps.getProperty(GeneralConstants.SERVER_URL);
     public String crmUrl = generalConfigsProps.getProperty(GeneralConstants.CRM_URL);
+    public String ttsUrl = generalConfigsProps.getProperty(GeneralConstants.TTS_URL);
     // Browser's default download path config from properties file
     Properties testDataConfigsProps = propHandler.loadPropertiesFile(GeneralConstants.TEST_DATA_CONFIG_FILE_NAME);
     String dateTime = new SimpleDateFormat("yyyyMMddhhmmss").format(new Date());
@@ -172,6 +173,10 @@ public class BaseTest {
                         userMail = generalConfigsProps.getProperty(GeneralConstants.US_SECOND_SUSPENDED_USER);
                         userPassword = generalConfigsProps.getProperty(GeneralConstants.US_SECOND_SUSPENDED_USER_PASSWORD);
                         break;
+                    case (GeneralConstants.TTS_PD_USER):
+                        userMail = generalConfigsProps.getProperty(GeneralConstants.TTS_PD_USER);
+                        userPassword = generalConfigsProps.getProperty(GeneralConstants.TTS_PD_USER_PASSWORD);
+                        break;
                     case (GeneralConstants.NEW):
                         userMail = mainDataModel.getUserEmail();
                         userPassword = mainDataModel.getPassword();
@@ -215,6 +220,30 @@ public class BaseTest {
                 mainPage = new MainPage(driver, ngDriver);
                 mainPage.delay(GeneralConstants.MIN_TIMEOUT);
                 driver.navigate().refresh();
+            }
+            else if (applicationName.equalsIgnoreCase(GeneralConstants.TTS)) {
+                Log.info("Retrieving TTS user type to login with it's credentials");
+                switch (userType) {
+                    case (GeneralConstants.TTS_ADMIN_USER):
+                        userMail = generalConfigsProps.getProperty(GeneralConstants.TTS_ADMIN_USER);
+                        userPassword = generalConfigsProps.getProperty(GeneralConstants.TTS_ADMIN_USER_PASSWORD);
+                        break;
+                }
+                Log.info("credentials retrieved, using: " + userMail + " And " + userPassword + " to login");
+                ((HasAuthentication) driver).register(UsernameAndPassword.of(userMail, userPassword));
+                driver.get(ttsUrl);
+                Log.info("Selenium web driver was initialized successfully");
+                mainPage = new MainPage(driver, ngDriver);
+                mainPage.delay(GeneralConstants.MIN_TIMEOUT);
+                driver.navigate().refresh();
+                LoginPage loginPage = new LoginPage(driver, ngDriver);
+                String loggedInSuccessfully = loginPage.loginToTrainingSystem(userMail, userPassword);
+                //Check if logged in to the application successfully
+                if (loggedInSuccessfully.equals(GeneralConstants.SUCCESS)) {
+                    HomePage homePage = new HomePage(driver, ngDriver);
+                } else {
+                    Log.fatal("User Couldn't Login");
+                }
             }
             //If user couldn't log in to application then it's a blocking issue. Exit
         } catch (Exception e) {

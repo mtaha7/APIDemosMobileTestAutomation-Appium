@@ -6,12 +6,14 @@ public class GeneralConstants {
 	public static final String UNIFIED_SOLUTION = "us";
 
 	public static final String CRM = "crm";
+	public static final String TTS = "tts";
 	public static final String CHROME = "Chrome";
 	public static final String FIREFOX = "Firefox";
 	public static final String IE = "IE";
 	public static final String Edge = "Edge";
 	public static final String SERVER_URL = "url";
 	public static final String CRM_URL = "crmUrl";
+	public static final String TTS_URL = "ttsUrl";
 	public static final String API_URL = "apiUrl";
 	public static final String API_BODY = "apiBody";
 
@@ -71,7 +73,7 @@ public class GeneralConstants {
 	public static final String URL_DOMAIN_DELIMITER = "@";
 	public static final String RANDOM = "Random";
 	public static final String MOBILE_KEY = "010";
-	public static final String EMAIL_PREFIX = "Automation_Testing_";
+	public static final String EMAIL_PREFIX = "Automation_Testing_Trainer3_";
 	public static final String EMAIL_DOMAIN = "@scfhs.org.sa";
 	public static final int GLOBAL_TIMEOUT = 60;
 	public static final int MIN_TIMEOUT = 2;
@@ -161,10 +163,22 @@ public class GeneralConstants {
 	public static final String CRM_FAC_USER_PASSWORD = "crmFacUserPassword";
 	public static final String ISA = "ISA";
 	public static final String FAC = "FAC";
+	public static final String TTS_ADMIN_USER = "ttsAdminUser";
+	public static final String TTS_ADMIN_USER_PASSWORD = "ttsAdminUserPassword";
+	public static final String TTS_PD_USER = "ttsPDUser";
+	public static final String TTS_PD_USER_PASSWORD = "ttsPDUserPassword";
+	public static final String TTS_PD_USER_CLASSIFICATION_ID = "ttsPDUserClassificationId";
+	public static final String TTS_TRAINER_USER = "ttsTrainerUser";
+	public static final String TTS_TRAINER_USER_PASSWORD = "ttsTrainerUserPassword";
+	public static final String TTS_TRAINER_USER_CLASSIFICATION_ID = "ttsTrainerUserClassificationId";
+	public static final String TTS_TRAINEE_USER = "ttsTraineeUser";
+	public static final String TTS_TRAINEE_USER_PASSWORD = "ttsTraineeUserPassword";
+	public static final String TTS_TRAINEE_USER_CLASSIFICATION_ID = "ttsTraineeUserClassificationId";
 	public static final String CARD_NUMBER = "cardNumber";
 	public static final String CARD_HOLDER_NAME = "cardHolderName";
 	public static final String CARD_EXPIRY_DATE = "cardExpiryDate";
 	public static final String CARD_CVV = "cardCvv";
+
 	public static final String OTP = "otp";
 	public static final String ONE_TIME_PASSWORD = "oneTimePassword";
 	public static final String PASSWORD = "P@ssw0rd";
@@ -179,6 +193,17 @@ public class GeneralConstants {
 	public static final String APPLICATION_JSON = "application/json";
 	public static final String PAYMENT_SUCCESS_MESSAGE = "payment completed successfully.";
 	public static final String NO_RESULTS_FOUND = "No results found";
+
+	//**********************  Training Tracking System - TTS ***************************
+
+	public static final String NEW_PROGRAM = "New Program";
+	public static final String CENTER_PROFILE_LIST = "Center Profiles List";
+	public static final String SHORT_ANSWER = "Short Answer";
+	public static final String MATRIX = "Question Matrix";
+	public static final String MULTI_OPTIONS = "Multi Options";
+	public static final String UPDATE_PD = "Update PD";
+	public static final String MULTI = "Multi";
+	public static final String ASSESSMENT_QUESTIONS = "Assessments Questions";
 
 	// Deployment server's OS type to get application's log file accordingly using strategy
 	public static final String LOG_SERVER_TYPE = "logServerOS";
