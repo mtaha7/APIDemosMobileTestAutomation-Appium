@@ -29,39 +29,42 @@ public class TrainingTests extends BaseTest {
 
         String actual = "";
 
-        super.loginToApplication(GeneralConstants.TTS, GeneralConstants.TTS_ADMIN_USER, trainingDM);
-
-        TtsHomePage ttsHomePage = new TtsHomePage(driver, ngDriver);
-        actual = ttsHomePage.navigateToAddNewProgram();
-        Assert.assertEquals(actual, trainingDM.getExpectedMessage(), GeneralConstants.POM_EXCEPTION_ERR_MSG);
-
-        ProgramPage programPage = new ProgramPage(driver, ngDriver);
-        actual = programPage.addNewProgram(trainingDM);
-        Assert.assertEquals(actual, trainingDM.getExpectedMessage(), GeneralConstants.UI_EXCEPTION_ERR_MSG);
-
-        actual = ttsHomePage.navigateToAssessments();
-        Assert.assertEquals(actual, trainingDM.getExpectedMessage(), GeneralConstants.POM_EXCEPTION_ERR_MSG);
-
-        AssessmentPage assessmentPage = new AssessmentPage(driver, ngDriver);
-        actual = assessmentPage.addNewAssessment(trainingDM);
-        Assert.assertEquals(actual, trainingDM.getExpectedMessage(), GeneralConstants.POM_EXCEPTION_ERR_MSG);
-
-        actual = ttsHomePage.navigateToCenterProfileList();
-        Assert.assertEquals(actual, trainingDM.getExpectedMessage(), GeneralConstants.POM_EXCEPTION_ERR_MSG);
-
-        CenterPage centerPage = new CenterPage(driver, ngDriver);
-        actual = centerPage.assignProgramDirector(trainingDM);
-        Assert.assertEquals(actual, trainingDM.getExpectedMessage(), GeneralConstants.POM_EXCEPTION_ERR_MSG);
-
-//        super.loginToApplication(GeneralConstants.UNIFIED_SOLUTION, GeneralConstants.TTS_PD_USER, trainingDM);
+//        super.loginToApplication(GeneralConstants.TTS, GeneralConstants.TTS_ADMIN_USER, trainingDM);
 //
-//        HomePage homePage = new HomePage(driver, ngDriver);
-//        actual = homePage.navigateToProgramDirectorPage();
+//        TtsHomePage ttsHomePage = new TtsHomePage(driver, ngDriver);
+//        actual = ttsHomePage.navigateToAddNewProgram();
 //        Assert.assertEquals(actual, trainingDM.getExpectedMessage(), GeneralConstants.POM_EXCEPTION_ERR_MSG);
 //
-//        ProgramDirectorPage programDirectorPage = new ProgramDirectorPage(driver, ngDriver);
+//        ProgramPage programPage = new ProgramPage(driver, ngDriver);
+//        actual = programPage.addNewProgram(trainingDM);
+//        Assert.assertEquals(actual, trainingDM.getExpectedMessage(), GeneralConstants.UI_EXCEPTION_ERR_MSG);
+//
+//        actual = ttsHomePage.navigateToAssessments();
+//        Assert.assertEquals(actual, trainingDM.getExpectedMessage(), GeneralConstants.POM_EXCEPTION_ERR_MSG);
+//
+//        AssessmentPage assessmentPage = new AssessmentPage(driver, ngDriver);
+//        actual = assessmentPage.addNewAssessment(trainingDM);
+//        Assert.assertEquals(actual, trainingDM.getExpectedMessage(), GeneralConstants.POM_EXCEPTION_ERR_MSG);
+//
+//        actual = ttsHomePage.navigateToCenterProfileList();
+//        Assert.assertEquals(actual, trainingDM.getExpectedMessage(), GeneralConstants.POM_EXCEPTION_ERR_MSG);
+//
+//        CenterPage centerPage = new CenterPage(driver, ngDriver);
+//        actual = centerPage.assignProgramDirector(trainingDM);
+//        Assert.assertEquals(actual, trainingDM.getExpectedMessage(), GeneralConstants.POM_EXCEPTION_ERR_MSG);
+
+        super.loginToApplication(GeneralConstants.UNIFIED_SOLUTION, GeneralConstants.TTS_PD_USER, trainingDM);
+
+        HomePage homePage = new HomePage(driver, ngDriver);
+        actual = homePage.navigateToProgramDirectorPage();
+        Assert.assertEquals(actual, trainingDM.getExpectedMessage(), GeneralConstants.POM_EXCEPTION_ERR_MSG);
+
+        ProgramDirectorPage programDirectorPage = new ProgramDirectorPage(driver, ngDriver);
 //        actual = programDirectorPage.addTrainer(trainingDM);
 //        Assert.assertEquals(actual, trainingDM.getExpectedMessage(), GeneralConstants.POM_EXCEPTION_ERR_MSG);
+
+        actual = programDirectorPage.addSchedule(trainingDM);
+        Assert.assertEquals(actual, trainingDM.getExpectedMessage(), GeneralConstants.POM_EXCEPTION_ERR_MSG);
 
     }
     @DataProvider(name = "addProgramDP")
@@ -124,6 +127,7 @@ public class TrainingTests extends BaseTest {
             trainingDM.setCenterName(resultArray.get(i).get(TrainingExcelIndices.CENTER_NAME).toString());
             trainingDM.setProgramName(resultArray.get(i).get(TrainingExcelIndices.PROGRAM_NAME).toString());
             trainingDM.setAssignedRotations(resultArray.get(i).get(TrainingExcelIndices.ASSIGNED_ROTATIONS).toString());
+            trainingDM.setTrainerName(resultArray.get(i).get(TrainingExcelIndices.TRAINER_NAME).toString());
 
 
             if (resultArray.get(i).get(TrainingExcelIndices.TEST_TYPE_INDEX).toString()

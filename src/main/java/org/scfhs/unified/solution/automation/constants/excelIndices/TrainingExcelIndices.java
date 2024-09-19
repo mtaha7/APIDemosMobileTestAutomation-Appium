@@ -31,4 +31,5 @@ public class TrainingExcelIndices extends ExcelIndices{
     public static final short CENTER_NAME = 39;
     public static final short PROGRAM_NAME = 40;
     public static final short ASSIGNED_ROTATIONS = 41;
+    public static final short TRAINER_NAME = 42;
 }

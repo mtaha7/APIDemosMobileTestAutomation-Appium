@@ -17,6 +17,16 @@ public class TrainingDM extends MainDataModel {
     private String centerName;
     private String programName;
 
+    public String getTrainerName() {
+        return trainerName;
+    }
+
+    public void setTrainerName(String trainerName) {
+        this.trainerName = trainerName;
+    }
+
+    private String trainerName;
+
     public String getAssignedRotations() {
         return assignedRotations;
     }
