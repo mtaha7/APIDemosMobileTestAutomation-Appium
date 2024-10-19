@@ -55,7 +55,7 @@ public class LoginTests extends BaseTest {
 
             // fill Login data model.
             loginDM.setTestCaseTitle(resultArray.get(i).get(LoginExcelIndices.TEST_CASE_TITLE_INDEX).toString());
-            loginDM.setTestScope(resultArray.get(i).get(LoginExcelIndices.TEST_CASE_TITLE_INDEX).toString());
+            loginDM.setTestScope(resultArray.get(i).get(LoginExcelIndices.TEST_SCOPE_INDEX).toString());
             loginDM.setExpectedMessage(resultArray.get(i).get(LoginExcelIndices.TEST_EXPECTED_MESSAGE).toString());
             loginDM.setTestType(resultArray.get(i).get(LoginExcelIndices.TEST_TYPE_INDEX).toString());
             loginDM.setSuccessMessage(resultArray.get(i).get(LoginExcelIndices.SUCCESS_MESSAGE_INDEX).toString());

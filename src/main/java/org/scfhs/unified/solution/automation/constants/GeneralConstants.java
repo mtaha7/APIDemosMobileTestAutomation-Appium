@@ -73,7 +73,7 @@ public class GeneralConstants {
 	public static final String URL_DOMAIN_DELIMITER = "@";
 	public static final String RANDOM = "Random";
 	public static final String MOBILE_KEY = "010";
-	public static final String EMAIL_PREFIX = "Automation_Testing_Trainer3_";
+	public static final String EMAIL_PREFIX = "Automation_Testing_";
 	public static final String EMAIL_DOMAIN = "@scfhs.org.sa";
 	public static final int GLOBAL_TIMEOUT = 60;
 	public static final int MIN_TIMEOUT = 2;

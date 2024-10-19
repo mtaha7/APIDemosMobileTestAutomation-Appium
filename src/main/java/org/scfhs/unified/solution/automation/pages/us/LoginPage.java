@@ -91,8 +91,8 @@ public class LoginPage extends MainPage {
             loginBtn.click();
             Log.info("***** Setting OTP to : " + otp + " *****");
             otpFld.sendKeys(otp);
-            Log.info("***** Clicking on Send Button *****");
-            sendBtn.click();
+//            Log.info("***** Clicking on Send Button *****");
+//            sendBtn.click();
             waitUntilElementVisible(homeMenuItem);
         } catch (Exception e) {
             Log.fatal("BLOCKING ISSUE - CAN NOT LOGIN TO APPLICATION");
