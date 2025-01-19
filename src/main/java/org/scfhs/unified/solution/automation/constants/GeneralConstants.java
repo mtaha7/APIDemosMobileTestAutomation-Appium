@@ -7,10 +7,6 @@ public class GeneralConstants {
 
 	public static final String CRM = "crm";
 	public static final String TTS = "tts";
-	public static final String CHROME = "Chrome";
-	public static final String FIREFOX = "Firefox";
-	public static final String IE = "IE";
-	public static final String Edge = "Edge";
 	public static final String SERVER_URL = "url";
 	public static final String CRM_URL = "crmUrl";
 	public static final String TTS_URL = "ttsUrl";
@@ -18,6 +14,7 @@ public class GeneralConstants {
 	public static final String API_BODY = "apiBody";
 
 	public static final String SUCCESS = "Success";
+	public static final String SKIPPED = "Skipped";
 	public static final String CLEAN = "Clean";
 	public static final String SUCCESS_AR = "نجاح";
 	public static final String SUCCESS_ADD_AR = "تم الإضافة بنجاح";
@@ -79,8 +76,13 @@ public class GeneralConstants {
 	public static final int MIN_TIMEOUT = 2;
 	public static final int MED_TIMEOUT= 4;
 	public static final int LOADING_TIMEOUT= 7;
+	public static final String CONTENT_DESC = "";
 	public static final String POM_EXCEPTION_ERR_MSG = "Test Failed due to an exception occurred in POM's method";
 	public static final String UI_EXCEPTION_ERR_MSG = "Test Failed due to Actual not equal to expected with expected and actual equal to: ";
+	public static final String SWIPE = "Swipe";
+	public static final String SCROLL = "Scroll";
+	public static final String NATIVE_APP = "NATIVE_APP";
+	public static final String WEB_VIEW = "WEBVIEW";
 
 // **********************************************************************************************************
 
@@ -96,12 +98,21 @@ public class GeneralConstants {
 
     //  **********************   General config file and its properties key names ***************************
     public static final String GENERAL_CONFIG_FILE_NAME = "configFiles//GeneralConfigs.properties";
+	public static final String CURRENT_PLATFORM = "currentPlatform";
+	public static final String ANDROID = "android";
+	public static final String IOS = "ios";
+	//Android Caps
+	public static final String ANDROID_CAPS = "androidCaps";
+	//IOS Caps
+	public static final String IOS_CAPS = "iosCaps";
     public static final String SMOKE_TEST_FLAG = "isSmockTestScopeEnabled";
     public static final String DEFAULT_DOWNLOAD_PATH = "defaultDownloadPath";
     public static final String DEFAULT_UPLOAD_PATH = "defaultUploadPath";
     public static final String DEFAULT_BATCHES_PATH = "defaultBatchesPath";
 
 	//**********************  Unified Solutions and CRM Statuses ***************************
+	public static final String USER_NOT_FOUND = "Requested User is not found";
+	public static final String INVALID_LOGIN_DATA = "Invalid Login Data";
 	public static final String REQUEST_SUBMITTED = "Request Submitted";
 	public static final String SUBMITTED_TO_SCFHS = "Submitted to SCFHS";
 	public static final String CLASSIFICATION_REQUEST_IN_REVIEW = "Classification Request in Review";
@@ -184,6 +195,7 @@ public class GeneralConstants {
 	public static final String PASSWORD = "P@ssw0rd";
 	public static final String API_USERNAME = "v3e6rAzrqfbnkBaSe9JE266fL54a";
 	public static final String API_PASSWORD = "d8mIDq4D8XMLySmLNtziEnPrtuoa";
+
 	public static final String GRANT_TYPE = "grant_type";
 	public static final String CLIENT_CREDENTIALS = "client_credentials";
 	public static final String TOKEN_RESOURCE = "/token";
@@ -193,6 +205,8 @@ public class GeneralConstants {
 	public static final String APPLICATION_JSON = "application/json";
 	public static final String PAYMENT_SUCCESS_MESSAGE = "payment completed successfully.";
 	public static final String NO_RESULTS_FOUND = "No results found";
+	public static final String APPEAL_REQUEST = "You can appeal if your services are temporarily suspended by the Saudi Commission for Health Specialties.";
+	public static String REPLACEABLE_STRING = "<<<>>>";
 
 	//**********************  Training Tracking System - TTS ***************************
 

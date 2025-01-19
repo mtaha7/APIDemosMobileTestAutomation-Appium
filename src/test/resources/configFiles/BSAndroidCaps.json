@@ -1,0 +1,9 @@
+{
+  "platformName": "Android",
+  "platformVersion": "12.0",
+  "deviceName": "Google Pixel 6",
+  "name": "MyFawry Mobile App",
+  "build": "5.0.30",
+  "browserstack.debug": true,
+ "app": "bs://716efe34be71b03e04e6b915710284eda01bbbf1"
+}

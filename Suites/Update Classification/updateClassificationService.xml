@@ -1,54 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Chrome UI suite" verbose="5" preserve-order="true">
-    <parameter name="browserType" value="Chrome"/>
-    <parameter name="buildNumber" value="1.0"/>pp
-    <parameter name="applicationName" value="us"/>
-    <!--    <test name="Update Classification Service Tests - Return and Reject">-->
-    <!--        <classes>-->
-    <!--            <class name="org.scfhs.unified.solution.automation.tests.UpdateClassificationServiceTests">-->
-    <!--                <methods>-->
-    <!--                    <include name="returnAndRejectUpdateClassificationRequest"/>-->
-    <!--                </methods>-->
-    <!--            </class>-->
-    <!--        </classes>-->
-    <!--    </test>-->
-    <!--        <test name="Update Classification Service Tests - Approve Request">-->
-    <!--            <classes>-->
-    <!--                <class name="org.scfhs.unified.solution.automation.tests.UpdateClassificationServiceTests">-->
-    <!--                    <methods>-->
-    <!--                        <include name="approveUpdateClassificationRequest"/>-->
-    <!--                    </methods>-->
-    <!--                </class>-->
-    <!--            </classes>-->
-    <!--        </test>-->
-    <!--        <test name="Update Classification Service Tests - Assign To Supervisor - Isa">-->
-    <!--            <classes>-->
-    <!--                <class name="org.scfhs.unified.solution.automation.tests.UpdateClassificationServiceTests">-->
-    <!--                    <methods>-->
-    <!--                        <include name="assignUpdateClassificationRequestToSupervisorByIsa"/>-->
-    <!--                    </methods>-->
-    <!--                </class>-->
-    <!--            </classes>-->
-    <!--        </test>-->
-    <!--        <test name="Update Classification Service Tests - Assign To Supervisor - Fac">-->
-    <!--            <classes>-->
-    <!--                <class name="org.scfhs.unified.solution.automation.tests.UpdateClassificationServiceTests">-->
-    <!--                    <methods>-->
-    <!--                        <include name="assignUpdateClassificationRequestToSupervisorByFac"/>-->
-    <!--                    </methods>-->
-    <!--                </class>-->
-    <!--            </classes>-->
-    <!--        </test>-->
-        <test name="Update Classification Service Tests - Apply While Having OnGoing Exam Request">
-            <classes>
-                <class name="org.scfhs.unified.solution.automation.tests.UpdateClassificationServiceTests">
-                    <methods>
-                        <include name="applyWhileHavingOngoingNationalExamRequest"/>
-                    </methods>
-                </class>
-            </classes>
-        </test>
+    <parameter name="platformName" value="Android"/>
 <!--    <test name="Update Classification Service Tests - Suspended User">-->
 <!--        <classes>-->
 <!--            <class name="org.scfhs.unified.solution.automation.tests.UpdateClassificationServiceTests">-->
@@ -58,13 +11,13 @@
 <!--            </class>-->
 <!--        </classes>-->
 <!--    </test>-->
-<!--    <test name="Update Classification Service Tests - Apply While Having OnGoing Update Classification Request">-->
-<!--        <classes>-->
-<!--            <class name="org.scfhs.unified.solution.automation.tests.UpdateClassificationServiceTests">-->
-<!--                <methods>-->
-<!--                    <include name="applyForUpdateClassificationRequestWithOngoingUpdateClassificationRequest"/>-->
-<!--                </methods>-->
-<!--            </class>-->
-<!--        </classes>-->
-<!--    </test>-->
+    <test name="Update Classification Service Tests - Apply While Having OnGoing Update Classification Request">
+        <classes>
+            <class name="org.scfhs.unified.solution.automation.tests.UpdateClassificationServiceTests">
+                <methods>
+                    <include name="applyForUpdateClassificationRequestWithOngoingUpdateClassificationRequest"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
 </suite>

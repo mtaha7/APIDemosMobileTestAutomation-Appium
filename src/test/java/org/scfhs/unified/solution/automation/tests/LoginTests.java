@@ -3,16 +3,12 @@ package org.scfhs.unified.solution.automation.tests;
 import org.scfhs.unified.solution.automation.constants.GeneralConstants;
 import org.scfhs.unified.solution.automation.constants.excelIndices.LoginExcelIndices;
 import org.scfhs.unified.solution.automation.dataModels.LoginDM;
-import org.scfhs.unified.solution.automation.dataModels.MainDataModel;
 import org.scfhs.unified.solution.automation.pages.us.LoginPage;
 import org.scfhs.unified.solution.automation.utils.Log;
 import org.testng.Assert;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
-import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
-import org.testng.reporters.jq.Main;
-
 import java.util.ArrayList;
 
 public class LoginTests extends BaseTest {
@@ -25,14 +21,8 @@ public class LoginTests extends BaseTest {
         Log.test = test;
         Log.startTestCase(loginDM.getTestCaseTitle());
 
-        driver.get(serverUrl);
-
-        LoginPage loginPage = new LoginPage(driver, ngDriver);
-        String actual;
-        if (!loginDM.getErrorMessage().isEmpty())
-            actual = loginPage.validateLoginScenarios(loginDM);
-        else
-            actual = loginPage.loginSuccessfully(loginDM.getUserEmail(), loginDM.getPassword());
+        LoginPage loginPage = new LoginPage(driver);
+        String actual = loginPage.validateLoginScenarios(loginDM);
         Assert.assertEquals(actual, loginDM.getExpectedMessage(), GeneralConstants.UI_EXCEPTION_ERR_MSG);
     }
 

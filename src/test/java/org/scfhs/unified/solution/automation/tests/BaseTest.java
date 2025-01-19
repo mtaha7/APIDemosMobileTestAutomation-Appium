@@ -1,134 +1,103 @@
 package org.scfhs.unified.solution.automation.tests;
 
-import java.awt.*;
-import java.awt.event.KeyEvent;
 import java.io.File;
+import java.io.FileReader;
 import java.io.IOException;
+import java.net.URL;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.util.*;
-import java.util.concurrent.TimeUnit;
-
+import io.appium.java_client.AppiumDriver;
+import io.appium.java_client.android.AndroidDriver;
+import io.appium.java_client.ios.IOSDriver;
+import io.github.bonigarcia.wdm.WebDriverManager;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.remote.CapabilityType;
+import org.openqa.selenium.remote.DesiredCapabilities;
 import org.scfhs.unified.solution.automation.dataModels.MainDataModel;
-import org.scfhs.unified.solution.automation.pages.common.MainPage;
 import org.scfhs.unified.solution.automation.pages.us.HomePage;
 import org.scfhs.unified.solution.automation.pages.us.LoginPage;
 import org.scfhs.unified.solution.automation.strategy.testData.TestDataStrategy;
-import com.paulhammant.ngwebdriver.NgWebDriver;
 import org.apache.commons.io.FileUtils;
+import org.json.simple.JSONObject;
+import org.json.simple.parser.JSONParser;
 import org.openqa.selenium.*;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.edge.EdgeDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
-import org.openqa.selenium.firefox.FirefoxOptions;
-import org.openqa.selenium.ie.InternetExplorerDriver;
-import org.openqa.selenium.remote.CapabilityType;
 import org.scfhs.unified.solution.automation.utils.*;
 import org.testng.ITestResult;
 import org.testng.annotations.*;
 import org.scfhs.unified.solution.automation.constants.GeneralConstants;
-import io.github.bonigarcia.wdm.WebDriverManager;
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 import com.aventstack.extentreports.reporter.ExtentHtmlReporter;
-import com.aventstack.extentreports.reporter.configuration.Theme;
 import org.testng.annotations.Optional;
 
 
 public class BaseTest {
 
-    public static ExtentReports extent;
-    //Selenium and Angular Web drivers
-    public static WebDriver driver;
-    public static NgWebDriver ngDriver;
-    MainPage mainPage;
-    //Extent report objects
-    public ExtentHtmlReporter htmlReporter;
-    public ExtentTest test;
-    public int success_tests = 0;
-    public int fail_tests = 0;
-    public int skip_tests = 0;
-    public static JavascriptExecutor jsDriver;
-    //Initialize instances of properties files to be used in all tests
     PropertiesFilesHandler propHandler = new PropertiesFilesHandler();
     Properties generalConfigsProps = propHandler.loadPropertiesFile(GeneralConstants.GENERAL_CONFIG_FILE_NAME);
-    public String serverUrl = generalConfigsProps.getProperty(GeneralConstants.SERVER_URL);
-    public String crmUrl = generalConfigsProps.getProperty(GeneralConstants.CRM_URL);
-    public String ttsUrl = generalConfigsProps.getProperty(GeneralConstants.TTS_URL);
-    // Browser's default download path config from properties file
     Properties testDataConfigsProps = propHandler.loadPropertiesFile(GeneralConstants.TEST_DATA_CONFIG_FILE_NAME);
-    String dateTime = new SimpleDateFormat("yyyyMMddhhmmss").format(new Date());
+    public AppiumDriver driver;
+    // Extent report objects
+    public ExtentHtmlReporter htmlReporter;
+    public ExtentReports extent;
+    public ExtentTest test;
+    public String serverUrl = generalConfigsProps.getProperty(GeneralConstants.SERVER_URL);
+    public String androidCaps = generalConfigsProps.getProperty(GeneralConstants.ANDROID_CAPS);
+    public String iosCaps = generalConfigsProps.getProperty(GeneralConstants.IOS_CAPS);
+    public String platform = generalConfigsProps.getProperty(GeneralConstants.CURRENT_PLATFORM);
     String date = new SimpleDateFormat("yyyyMMdd").format(new Date());
-    // get report file path
-    String extentReportFilePath = generalConfigsProps.getProperty(GeneralConstants.EXTENT_REPORT_FILE_PATH);
+
+    HomePage homepage;
+
+    private String getTimestamp(){
+        return new SimpleDateFormat("yyyyMMddhhmmss").format(new Date());
+    }
+
+    @Parameters({"platformName"})
+    @BeforeSuite
+    public void setUpDriver(@Optional(value = "Android") String platformName) {
+
+        try {
+
+            if (platformName.equalsIgnoreCase(GeneralConstants.ANDROID)) {
+                DesiredCapabilities caps = setCaps(androidCaps);
+                driver = new AndroidDriver(new URL(serverUrl), caps);
+
+            } else if (platformName.equalsIgnoreCase(GeneralConstants.IOS)) {
+
+                DesiredCapabilities caps = setCaps(iosCaps);
+                driver = new IOSDriver(new URL(serverUrl), caps);
+
+            }
+            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(GeneralConstants.GLOBAL_TIMEOUT));
+
+        } catch (Exception e) {
+            Log.info("***** Couldn't Initialize Driver *****");
+        }
+    }
 
     @BeforeSuite(description = "Setting up extent report", alwaysRun = true)
-    @Parameters({"browserType", "buildNumber", "applicationName"})
-    public void setExtent(String browserType, String buildNumber, String applicationName) {
+    public void setExtent() {
         try {
-            Log.info("Setting up extent report before test on browser: " + browserType);
-
+            Log.info("Setting up extent report before test");
+            // get report file path
+            String extentReportFilePath = generalConfigsProps.getProperty(GeneralConstants.EXTENT_REPORT_FILE_PATH);
             // specify location of the report
-            htmlReporter = new ExtentHtmlReporter(System.getProperty("user.dir") + extentReportFilePath + applicationName + GeneralConstants.STRING_DELIMITER + GeneralConstants.STRING_DELIMITER + buildNumber + GeneralConstants.STRING_DELIMITER + GeneralConstants.STRING_DELIMITER + dateTime + ".html");
-
-
-            htmlReporter.config().setDocumentTitle(generalConfigsProps.getProperty(GeneralConstants.EXTENT_REPORT_TITLE)); // Tile of report
-            htmlReporter.config().setReportName(generalConfigsProps.getProperty(GeneralConstants.EXTENT_REPORT_NAME)); // Name of the report
-            htmlReporter.config().setTheme(Theme.DARK);
-
+            htmlReporter = new ExtentHtmlReporter(
+                    System.getProperty("user.dir") + extentReportFilePath + getTimestamp() + ".html");
+            htmlReporter.config()
+                    .setDocumentTitle(generalConfigsProps.getProperty(GeneralConstants.EXTENT_REPORT_TITLE));
+            htmlReporter.config().setReportName(generalConfigsProps.getProperty(GeneralConstants.EXTENT_REPORT_NAME));
             extent = new ExtentReports();
             extent.attachReporter(htmlReporter);
 
             // Passing General information
-            extent.setSystemInfo("Environment", "PP");
-            extent.setSystemInfo("Browser", browserType);
-            extent.setSystemInfo("Url", serverUrl);
-            extent.setSystemInfo("Build number ", buildNumber);
-            extent.setSystemInfo("Date", date);
+            extent.setSystemInfo("Environment", "QA");
         } catch (Exception e) {
-            Log.error("Error occurred while setting up extent reports on " + browserType, e);
-        }
-
-    }
-
-
-    @Parameters({"browserType"})
-    @BeforeTest(description = "Setting up selenium web driver before each Test run", alwaysRun = true)
-    public void loadConfiguration(@Optional("Chrome") String browserType) {
-        try {
-            Log.info("Initialize Selenium web driver before each Test");
-
-            // initialize selenium driver that is set as a config in login.xml
-            switch (browserType) {
-                case ("Chrome"):
-                    WebDriverManager.chromedriver().clearResolutionCache();
-                    WebDriverManager.chromedriver().setup();
-                    driver = new ChromeDriver(setChromeOption());
-                    break;
-                case ("Firefox"):
-                    WebDriverManager.firefoxdriver().setup();
-                    driver = new FirefoxDriver(setFireFoxOption());
-                    break;
-                case ("IE"):
-                    WebDriverManager.iedriver().setup();
-                    driver = new InternetExplorerDriver();
-                    break;
-                case ("Edge"):
-                    WebDriverManager.edgedriver().setup();
-                    driver = new EdgeDriver();
-                    break;
-            }
-
-            // initialize angular web driver
-            jsDriver = (JavascriptExecutor) driver;
-            ngDriver = new NgWebDriver(jsDriver).withRootSelector("\"app-root\"");
-            ngDriver.waitForAngularRequestsToFinish();
-            driver.manage().window().maximize();
-            driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
-
-        } catch (Exception e) {
-            Log.error("Error occurred while initializing selenium web driver", e);
+            Log.error("Error occurred while setting up extent reports", e);
         }
     }
 
@@ -182,65 +151,13 @@ public class BaseTest {
                         userPassword = mainDataModel.getPassword();
                         break;
                 }
-                driver.get(serverUrl);
-                Log.info("Selenium web driver was initialized successfully");
+
                 Log.info("credentials retrieved, using: " + userMail + " And " + userPassword + " to login");
-                LoginPage loginPage = new LoginPage(driver, ngDriver);
-                String loggedInSuccessfully = loginPage.loginSuccessfully(userMail, userPassword);
+                LoginPage loginPage = new LoginPage(driver);
+                String loggedInSuccessfully = loginPage.appLogin(userMail, userPassword);
                 //Check if logged in to the application successfully
                 if (loggedInSuccessfully.equals(GeneralConstants.SUCCESS)) {
-                    HomePage homePage = new HomePage(driver, ngDriver);
-                    if (mainDataModel.getUserType().equalsIgnoreCase(GeneralConstants.APPROVED) ||
-                    mainDataModel.getUserType().equalsIgnoreCase(GeneralConstants.SUSPENDED) ||
-                            mainDataModel.getUserType().equalsIgnoreCase(GeneralConstants.ONGOING))
-                        homePage.clickOnCloseIcon();
-                } else {
-                    Log.fatal("User Couldn't Login");
-                }
-            } else if (applicationName.equalsIgnoreCase(GeneralConstants.CRM)) {
-                Log.info("Retrieving CRM user type to login with it's credentials");
-                switch (userType) {
-                    case (GeneralConstants.CRM_ADMIN_USER):
-                        userMail = generalConfigsProps.getProperty(GeneralConstants.CRM_ADMIN_USER);
-                        userPassword = generalConfigsProps.getProperty(GeneralConstants.CRM_ADMIN_USER_PASSWORD);
-                        break;
-                    case (GeneralConstants.CRM_ISA_USER):
-                        userMail = generalConfigsProps.getProperty(GeneralConstants.CRM_ISA_USER);
-                        userPassword = generalConfigsProps.getProperty(GeneralConstants.CRM_ISA_USER_PASSWORD);
-                        break;
-                    case (GeneralConstants.CRM_FAC_USER):
-                        userMail = generalConfigsProps.getProperty(GeneralConstants.CRM_FAC_USER);
-                        userPassword = generalConfigsProps.getProperty(GeneralConstants.CRM_FAC_USER_PASSWORD);
-                        break;
-                }
-                Log.info("credentials retrieved, using: " + userMail + " And " + userPassword + " to login");
-                ((HasAuthentication) driver).register(UsernameAndPassword.of(userMail, userPassword));
-                driver.get(crmUrl);
-                Log.info("Selenium web driver was initialized successfully");
-                mainPage = new MainPage(driver, ngDriver);
-                mainPage.delay(GeneralConstants.MIN_TIMEOUT);
-                driver.navigate().refresh();
-            }
-            else if (applicationName.equalsIgnoreCase(GeneralConstants.TTS)) {
-                Log.info("Retrieving TTS user type to login with it's credentials");
-                switch (userType) {
-                    case (GeneralConstants.TTS_ADMIN_USER):
-                        userMail = generalConfigsProps.getProperty(GeneralConstants.TTS_ADMIN_USER);
-                        userPassword = generalConfigsProps.getProperty(GeneralConstants.TTS_ADMIN_USER_PASSWORD);
-                        break;
-                }
-                Log.info("credentials retrieved, using: " + userMail + " And " + userPassword + " to login");
-                ((HasAuthentication) driver).register(UsernameAndPassword.of(userMail, userPassword));
-                driver.get(ttsUrl);
-                Log.info("Selenium web driver was initialized successfully");
-                mainPage = new MainPage(driver, ngDriver);
-                mainPage.delay(GeneralConstants.MIN_TIMEOUT);
-                driver.navigate().refresh();
-                LoginPage loginPage = new LoginPage(driver, ngDriver);
-                String loggedInSuccessfully = loginPage.loginToTrainingSystem(userMail, userPassword);
-                //Check if logged in to the application successfully
-                if (loggedInSuccessfully.equals(GeneralConstants.SUCCESS)) {
-                    HomePage homePage = new HomePage(driver, ngDriver);
+                    HomePage homePage = new HomePage(driver);
                 } else {
                     Log.fatal("User Couldn't Login");
                 }
@@ -253,54 +170,36 @@ public class BaseTest {
         }
     }
 
-    private ChromeOptions setChromeOption() {
-        ChromeOptions options = new ChromeOptions();
-        HashMap<String, Object> ChromePrefs = new HashMap<>();
-        ChromePrefs.put("profile.default.content_settings.popups", 0);
-        options.setExperimentalOption("prefs", ChromePrefs);
-        options.setCapability(CapabilityType.ACCEPT_INSECURE_CERTS, true);
-        options.setCapability(CapabilityType.UNHANDLED_PROMPT_BEHAVIOUR, UnexpectedAlertBehaviour.IGNORE);
-        options.setAcceptInsecureCerts(true);
-        return options;
-    }
+    public static DesiredCapabilities setCaps(String url) throws IOException, org.json.simple.parser.ParseException {
 
-    private FirefoxOptions setFireFoxOption() {
-        FirefoxOptions option = new FirefoxOptions();
-        option.addPreference("browser.download.folderlist", 2);
-        option.addPreference("browser.helperApps.neverAsk.saveToDisk", "application/octet-stream");
-        option.addPreference("browser.download.manager.showWhenStarting", false);
-        return option;
+        String filePath = System.getProperty("user.dir") + GeneralConstants.FILE_DELIMITER + url;
+        File srcFile = new File(filePath);
+        JSONParser parser = new JSONParser();
+        JSONObject object = (JSONObject) parser.parse(new FileReader(srcFile));
+        DesiredCapabilities caps = new DesiredCapabilities(object); // creating an object
+        return caps;
     }
-
 
     @AfterMethod(description = "Logging test status to log file and extent report", alwaysRun = true)
     public void logTestStatusForReport(ITestResult result) {
         try {
-            String screenshotPath = takeScreenshot(driver, result.getName());
+            String screenshotPath;
             if (result.getStatus() == ITestResult.FAILURE) {
                 Log.info("logging Testcase FAILED " + result.getName() + " in Extent Report");
                 test.log(Status.FAIL, "Test Case Name FAILED is " + result.getName()); // to add name in extent report
                 test.log(Status.FAIL, "EXCEPTION Thrown is " + result.getThrowable()); // to add error/exception in extent report
-                fail_tests++;
-                // adding log file
-                String isAddingServerLogRequired = generalConfigsProps.getProperty(GeneralConstants.ADD_LOG_TO_EXTENT_REPORT);
-                if (isAddingServerLogRequired.equalsIgnoreCase(GeneralConstants.TRUE)) {
-                    ServerLog serverLog = new ServerLog();
-                    String logFilePath = serverLog.getLocalLogFilePath(result.getName());
-                    test.log(Status.FAIL, "Application's log file <a href='" + logFilePath + "'>log</a>");
-                }
-                // adding screenshot.
+                screenshotPath = getScreenshot(driver, result.getName());
                 test.addScreenCaptureFromPath(screenshotPath);
 
             } else if (result.getStatus() == ITestResult.SKIP) {
                 Log.info("logging Testcase SKIPPED " + result.getName() + " in Extent Report");
                 test.log(Status.SKIP, "Test Case SKIPPED is " + result.getName());
-                skip_tests++;
             } else if (result.getStatus() == ITestResult.SUCCESS) {
                 Log.info("logging Testcase SUCCESS " + result.getName() + " in Extent Report");
                 test.log(Status.PASS, "Test Case PASSED is " + result.getName());
-                success_tests++;
+
                 // adding screenshot.
+                screenshotPath = getScreenshot(driver, result.getName());
                 test.addScreenCaptureFromPath(screenshotPath);
             }
             // log that test case has ended
@@ -311,60 +210,36 @@ public class BaseTest {
         }
     }
 
-    private String takeScreenshot(WebDriver driver, String screenshotName) throws IOException {
+    private String getScreenshot(WebDriver driver, String screenshotName) throws IOException {
 
-        dateTime = new SimpleDateFormat("yyyyMMddhhmmss").format(new Date());
-        Log.info("***** Taking Screenshot For Current Step *****");
+        Log.info("Taking Screenshot for the Passed Testcase");
 
         TakesScreenshot ts = (TakesScreenshot) driver;
         File source = ts.getScreenshotAs(OutputType.FILE);
 
-        //get the path of tests screenshots
+        //get the path of passed tests screenshots
         String screenShotsPath = generalConfigsProps.getProperty(GeneralConstants.SCREENSHOT_TESTS_PATH);
 
-        // after execution, you could see a folder "TestsScreenshots" under src folder
-        String destination = System.getProperty("user.dir") + screenShotsPath + date + GeneralConstants.FILE_DELIMITER + screenshotName + dateTime + ".png";
+        // after execution, you could see a folder "PassedTestsScreenshots" under src folder
+        String destination = System.getProperty("user.dir") + screenShotsPath + date + GeneralConstants.FILE_DELIMITER + screenshotName + getTimestamp() + ".png";
         File finalDestination = new File(destination);
         FileUtils.copyFile(source, finalDestination);
         return destination;
+
     }
 
-    @AfterTest(description = "Quitting selenium driver after each Test run", alwaysRun = true)
-    public void closeDriver() {
-        Log.info("Closing selenium Web driver after Test");
-        if (driver != null) driver.quit();
-    }
-
-    @Parameters({"browserType", "buildNumber"})
-    @AfterSuite(description = "Closing extent report after running Suite", alwaysRun = true)
-    public void endReport(String browserType, String buildNumber) {
-        Log.info("Closing Extent report after Test");
-        if (extent != null) extent.flush();
-
-        Log.info("Update Extent report name with Test Cases Status");
-        File extentReportNameBeforeAddTestCaseStatus = new File(htmlReporter.getFilePath());
-        File extentReportNameAfterAddTestCaseStatus = new File(System.getProperty("user.dir") + extentReportFilePath + GeneralConstants.STRING_DELIMITER + buildNumber + GeneralConstants.STRING_DELIMITER + GeneralConstants.STRING_DELIMITER + dateTime + GeneralConstants.STRING_DELIMITER + "SuccessTCs" + success_tests + GeneralConstants.STRING_DELIMITER + "FailedTCs" + fail_tests + GeneralConstants.STRING_DELIMITER + "SkippedTCs" + skip_tests + ".html");
-        if (extentReportNameBeforeAddTestCaseStatus.renameTo(extentReportNameAfterAddTestCaseStatus)) {
-            Log.info("File renamed");
-        } else {
-            Log.info("Sorry! the file can't be renamed");
+    @AfterTest(description = "Closing all active drivers", alwaysRun = true)
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
         }
     }
 
-    protected void clearBrowsingData() {
-        Log.info("***** Clearing Browser Data *****");
-        try {
-            driver.get(GeneralConstants.BROWSER_SETTINGS);
-            mainPage = new MainPage(driver, ngDriver);
-            mainPage.delay(GeneralConstants.MIN_TIMEOUT);
-            WebElement ele = (WebElement) jsDriver.executeScript("return document.querySelector('body > settings-ui').shadowRoot.querySelector('#main').shadowRoot.querySelector('settings-basic-page').shadowRoot.querySelector('#basicPage > settings-section  > settings-privacy-page').shadowRoot.querySelector('settings-clear-browsing-data-dialog').shadowRoot.querySelector('#clearBrowsingDataDialog').querySelector('#clearButton')");
-            jsDriver.executeScript("arguments[0].click();", ele);
-        } catch (Exception e) {
-            Log.info("***** Couldn't Clear Browser Data *****");
-            Log.error("Error occurred in " + new Object() {
-            }.getClass().getName() + "." + new Object() {
-            }.getClass().getEnclosingMethod().getName(), e);
-        }
+    @AfterSuite(description = "Closing extent report after running all tests", alwaysRun = true)
+    public void endReport() {
+        Log.info("Closing Extent report after Suite");
+        if (extent != null)
+            extent.flush();
     }
 
     /// Check test data type and retrieve it from its source accordingly

@@ -5,29 +5,23 @@ import io.restassured.http.ContentType;
 import org.scfhs.unified.solution.automation.constants.GeneralConstants;
 import org.scfhs.unified.solution.automation.constants.excelIndices.LoginExcelIndices;
 import org.scfhs.unified.solution.automation.dataModels.LoginDM;
-import org.scfhs.unified.solution.automation.dataModels.MainDataModel;
 import org.scfhs.unified.solution.automation.pages.us.LoginPage;
 import org.scfhs.unified.solution.automation.pages.us.SignUpPage;
 import org.scfhs.unified.solution.automation.utils.FilesHandler;
 import org.scfhs.unified.solution.automation.utils.Log;
 import org.scfhs.unified.solution.automation.utils.PropertiesFilesHandler;
 import org.testng.Assert;
-import org.testng.annotations.*;
-
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Properties;
-
 import static io.restassured.RestAssured.baseURI;
 import static io.restassured.RestAssured.given;
 
 public class SignUpTests extends BaseTest {
     ArrayList addTestData = new ArrayList();
-
-    @BeforeClass
-    public void navigateToUsPortal() {
-        driver.get(serverUrl);
-    }
 
     @Test(description = "Sign up for New Account", dataProvider = "signUpDP")
     public void signUpForNewAccount(LoginDM loginDM) {
@@ -36,11 +30,11 @@ public class SignUpTests extends BaseTest {
         Log.test = test;
         Log.startTestCase(loginDM.getTestCaseTitle());
 
-        LoginPage loginPage = new LoginPage(driver, ngDriver);
+        LoginPage loginPage = new LoginPage(driver);
         String actual = loginPage.navigateToSignUpPage();
         Assert.assertEquals(actual, loginDM.getExpectedMessage(), GeneralConstants.POM_EXCEPTION_ERR_MSG);
 
-        SignUpPage signUpPage = new SignUpPage(driver, ngDriver);
+        SignUpPage signUpPage = new SignUpPage(driver);
         actual = signUpPage.registerNewAccount(loginDM);
         Assert.assertEquals(actual, loginDM.getExpectedMessage(), GeneralConstants.UI_EXCEPTION_ERR_MSG);
 
@@ -94,8 +88,8 @@ public class SignUpTests extends BaseTest {
 
     public void loginWithNewlyCreatedAccount(LoginDM loginDM) {
         try {
-            LoginPage loginPage = new LoginPage(driver, ngDriver);
-            loginPage.loginSuccessfully(loginDM.getUserEmail(), loginDM.getPassword());
+            LoginPage loginPage = new LoginPage(driver);
+            loginPage.loginWithNewlyCreatedAccount(loginDM.getUserEmail(), loginDM.getPassword());
         } catch (Exception e) {
             Log.error("Error occurred in " + new Object() {
             }.getClass().getName() + "." + new Object() {
