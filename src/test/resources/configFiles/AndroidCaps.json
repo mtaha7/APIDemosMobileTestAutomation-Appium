@@ -1,8 +1,7 @@
 {
-  "platformName": "Android",
-  "chromedriverExecutable": "D:\\Material\\UnifiedSolutionMobileTestAutomation-Appium\\src\\main\\java\\org\\scfhs\\unified\\solution\\automation\\resources\\chromedriver.exe",
-  "platformVersion": "11",
-  "deviceName": "719fa856",
-  "appium:appPackage": "com.scfhs.mumarisplus",
-  "appium:appActivity": "com.scfhs.mumarisplus.MainActivity"
+  "appium:platformName": "Android",
+  "appium:platformVersion": "15",
+  "appium:deviceName": "emulator-5554",
+  "appium:appPackage": "io.appium.android.apis",
+  "appium:appActivity": "io.appium.android.apis.ApiDemos"
 }

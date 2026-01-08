@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Appium Test Suite" verbose="5" preserve-order="true">
+    <parameter name="platformName" value="Android"/>
+    <test name="Alarm Test">
+        <classes>
+            <class name="io.appium.android.apis.tests.AlarmTests">
+                <methods>
+                    <include name="setOneShotAlarm"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

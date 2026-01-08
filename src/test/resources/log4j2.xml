@@ -5,8 +5,8 @@
             <PatternLayout
                     pattern="[%-5level] %d{yyyyMMdd-HHmmss} [%t] %M- %msg%n" />
         </Console>
-        <RollingFile name="rollingfile" fileName=".\test-output\logs\USAutomation.log"
-                     filePattern="./test-output/logs/USAutomation-%d{yyyyMMddHHmmss}.log">
+        <RollingFile name="rollingfile" fileName=".\test-output\logs\APIDemosAutomation.log"
+                     filePattern="./test-output/logs/APIDemosAutomation-%d{yyyyMMddHHmmss}.log">
             <PatternLayout>
                 <pattern>[%-5level] %d{yyyy-MM-dd HH:mm:ss} [%t] %M- %msg%n
                 </pattern>
